@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <style>
+        :root {
+            --card-bg: #ffffff;
+            --border: #d0dae8;
+            --text: #152238;
+            --accent: #1a5fb4;
+            --accent-dark: #124a8f;
+            --error: #a61b1b;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            font-family: system-ui, "Segoe UI", sans-serif;
+            color: var(--text);
+            background: linear-gradient(160deg, #dce6f4 0%, #f5f7fb 55%, #eef2f8 100%);
+        }
+
+        .login-box {
+            width: min(100%, 400px);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--card-bg);
+            box-shadow: 0 12px 32px rgba(21, 34, 56, 0.1);
+        }
+
+        .login-box h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.6rem;
+        }
+
+        .login-box .lead {
+            margin: 0 0 1.5rem;
+            color: #56657a;
+            font-size: 0.95rem;
+        }
+
+        .login-box label {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .login-box input[type="text"],
+        .login-box input[type="password"] {
+            width: 100%;
+            min-height: 2.75rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .login-box .btn-submit {
+            width: 100%;
+            min-height: 2.75rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-box .btn-submit:hover {
+            background: var(--accent-dark);
+        }
+
+        .msg-error {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background: #fdecea;
+            color: var(--error);
+        }
+    </style>
+</head>
+<body>
+    <section class="login-box">
+        <h1>Вход в систему</h1>
+        <p class="lead">Для просмотра заявок необходимо авторизоваться.</p>
+
+        {% if form.errors %}
+            <div class="msg-error">Неверный логин или пароль. Проверьте введённые данные.</div>
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <label for="{{ form.username.id_for_label }}">Логин</label>
+            {{ form.username }}
+
+            <label for="{{ form.password.id_for_label }}">Пароль</label>
+            {{ form.password }}
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button class="btn-submit" type="submit">Войти</button>
+        </form>
+    </section>
+</body>
+</html>

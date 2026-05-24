@@ -1,0 +1,18 @@
+from django.contrib import admin
+from django.contrib.auth import views as auth_views
+from django.urls import path
+from django.views.generic import RedirectView
+
+from requests_app.views import requests_list
+
+urlpatterns = [
+    path('', RedirectView.as_view(pattern_name='requests_list', permanent=False)),
+    path('admin/', admin.site.urls),
+    path(
+        'login/',
+        auth_views.LoginView.as_view(template_name='registration/login.html'),
+        name='login',
+    ),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('requests/', requests_list, name='requests_list'),
+]
